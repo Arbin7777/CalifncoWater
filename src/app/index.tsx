@@ -12,6 +12,7 @@ import {
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 
 const categories = ['All', 'Purifiers', 'Dispensers', 'Pumps', 'Filters'];
 
@@ -76,6 +77,8 @@ const formatPrice = (price: number) =>
   '₹' + price.toLocaleString('en-IN');
 
 export default function HomeScreen() {
+  const router = useRouter();
+
   const [selectedCategory, setSelectedCategory] = React.useState('All');
   const [search, setSearch] = React.useState('');
   const [cartCount, setCartCount] = React.useState(0);
@@ -100,11 +103,9 @@ export default function HomeScreen() {
     Alert.alert('Added to Cart', `${productName} added successfully!`);
   };
 
+  // Open the actual Cart page
   const openCart = () => {
-    Alert.alert(
-      'My Cart',
-      `You have ${cartCount} item(s) in your cart.\n\nCart checkout will be connected in the next development step.`
-    );
+    router.push('/cart');
   };
 
   const scrollToProducts = () => {
@@ -160,9 +161,7 @@ export default function HomeScreen() {
           <Text style={styles.locationIcon}>📍</Text>
           <View>
             <Text style={styles.locationLabel}>DELIVERING TO</Text>
-            <Text style={styles.locationText}>
-              Your location
-            </Text>
+            <Text style={styles.locationText}>Your location</Text>
           </View>
         </View>
 
@@ -203,7 +202,7 @@ export default function HomeScreen() {
             onPress={scrollToProducts}
           >
             <Text style={styles.shopButtonText}>
-              Explore Products  →
+              Explore Products →
             </Text>
           </TouchableOpacity>
 
@@ -212,29 +211,27 @@ export default function HomeScreen() {
 
         {/* BENEFITS */}
         <View style={styles.benefits}>
-          <View style={styles.benefitItem}>
-            <Text style={styles.benefitIcon}>🚚</Text>
-            <Text style={styles.benefitText}>Fast Delivery</Text>
-          </View>
-          <View style={styles.benefitItem}>
-            <Text style={styles.benefitIcon}>🛡️</Text>
-            <Text style={styles.benefitText}>Quality Products</Text>
-          </View>
-          <View style={styles.benefitItem}>
-            <Text style={styles.benefitIcon}>💧</Text>
-            <Text style={styles.benefitText}>Pure Water</Text>
-          </View>
+          {[
+            ['🚚', 'Fast Delivery'],
+            ['🛡️', 'Quality Products'],
+            ['💧', 'Pure Water'],
+          ].map(([icon, label]) => (
+            <View key={label} style={styles.benefitItem}>
+              <Text style={styles.benefitIcon}>{icon}</Text>
+              <Text style={styles.benefitText}>{label}</Text>
+            </View>
+          ))}
         </View>
 
         {/* CATEGORIES */}
         <View style={styles.sectionHeader}>
           <View>
             <Text style={styles.sectionEyebrow}>FIND YOUR NEED</Text>
-            <Text style={styles.sectionTitle}>
-              Shop by Category
-            </Text>
+            <Text style={styles.sectionTitle}>Shop by Category</Text>
           </View>
-          <TouchableOpacity onPress={() => setSelectedCategory('All')}>
+          <TouchableOpacity
+            onPress={() => setSelectedCategory('All')}
+          >
             <Text style={styles.seeAll}>View all →</Text>
           </TouchableOpacity>
         </View>
@@ -340,9 +337,7 @@ export default function HomeScreen() {
         {filteredProducts.length === 0 && (
           <View style={styles.emptyState}>
             <Text style={styles.emptyIcon}>🔍</Text>
-            <Text style={styles.emptyTitle}>
-              No products found
-            </Text>
+            <Text style={styles.emptyTitle}>No products found</Text>
             <Text style={styles.emptyDescription}>
               Try another search or category.
             </Text>
@@ -387,7 +382,10 @@ export default function HomeScreen() {
 
       {/* BOTTOM NAVIGATION */}
       <View style={styles.bottomNav}>
-        <TouchableOpacity style={styles.navItem}>
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => router.replace('/')}
+        >
           <Text style={styles.navIconActive}>⌂</Text>
           <Text style={styles.navTextActive}>Home</Text>
         </TouchableOpacity>
