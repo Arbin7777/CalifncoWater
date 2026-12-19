@@ -1,13 +1,8 @@
 
 import { Tabs } from 'expo-router';
-import { Image, Text, useColorScheme } from 'react-native';
-
-import { Colors } from '@/constants/theme';
+import { Text } from 'react-native';
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-
   return (
     <Tabs
       screenOptions={{
@@ -15,7 +10,11 @@ export default function AppTabs() {
         tabBarActiveTintColor: '#087FC1',
         tabBarInactiveTintColor: '#8293A5',
         tabBarStyle: {
-          backgroundColor: colors.background,
+          backgroundColor: '#FFFFFF',
+          borderTopColor: '#E8EEF4',
+          height: 65,
+          paddingBottom: 8,
+          paddingTop: 6,
         },
       }}
     >
@@ -24,11 +23,7 @@ export default function AppTabs() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color }) => (
-            <Image
-              source={require('@/assets/images/tabIcons/home.png')}
-              style={{ width: 24, height: 24, tintColor: color }}
-              resizeMode="contain"
-            />
+            <Text style={{ fontSize: 21, color }}>⌂</Text>
           ),
         }}
       />
@@ -38,11 +33,7 @@ export default function AppTabs() {
         options={{
           title: 'Explore',
           tabBarIcon: ({ color }) => (
-            <Image
-              source={require('@/assets/images/tabIcons/explore.png')}
-              style={{ width: 24, height: 24, tintColor: color }}
-              resizeMode="contain"
-            />
+            <Text style={{ fontSize: 21, color }}>▦</Text>
           ),
         }}
       />
